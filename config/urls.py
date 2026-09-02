@@ -22,34 +22,18 @@ from drf_spectacular.views import (
 )
 
 urlpatterns = [
-    path(
-        "api/auth/",
-        include("accounts.urls")
-    ),
+    path("api/auth/",include("accounts.urls")),
 
-    path(
-        "api/events/",
-        include("events.urls")
-    ),
+    path("api/events/",include("events.urls")),
 
-    path(
-        "api/schema/",
-        SpectacularAPIView.as_view(),
-        name="schema",
-    ),
+    path("api/schema/",SpectacularAPIView.as_view(),name="schema",),
 
-    path(
-        "api/docs/",
-        SpectacularSwaggerView.as_view(
-            url_name="schema"
-        ),
-        name="swagger-ui",
-    ),
+    path("api/docs/",SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui",),
 
-    path(
-    "api/bookings/",
-    include("bookings.urls")
-    ),
+    path("api/bookings/",include("bookings.urls")),
 
     path("api/referrals/", include("referrals.urls")),
+
+    path("api/dashboard/",include("dashboard.urls")),
+
 ]
